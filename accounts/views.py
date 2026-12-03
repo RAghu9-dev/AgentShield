@@ -1,3 +1,49 @@
 from django.shortcuts import render
 
-# Create your views here.
+# stage 1
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+
+from .serializers import RegisterSerializer
+
+
+class RegisterView(generics.CreateAPIView):
+
+    serializer_class = RegisterSerializer
+    permission_classes = [AllowAny]
+
+# stage 2
+
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.generics import RetrieveAPIView
+
+from .serializers import UserProfileSerializer
+
+
+class ProfileView(RetrieveAPIView):
+
+    serializer_class = UserProfileSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+
+
+class CurrentUserView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        user = request.user
+
+        return Response({
+            "id": user.id,
+            "username": user.username,
+            "email": user.email,
+            "is_active": user.is_active,
+        })
