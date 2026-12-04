@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "accounts",
     "core",
     "organizations",
+    "agents",
 ]
 
 
