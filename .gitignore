@@ -30,3 +30,8 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# AgentShield encryption keys and credentials
+credentials/*.key
+*.pem
+*.key

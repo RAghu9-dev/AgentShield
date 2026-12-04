@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     "core",
     "organizations",
     "agents",
+    "credentials",
 ]
 
 
@@ -196,3 +197,25 @@ CORS_ALLOWED_ORIGINS = [
 
 # Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+from cryptography.fernet import Fernet
+from django.core.exceptions import ImproperlyConfigured
+
+AGENT_CREDENTIAL_ENCRYPTION_KEY = os.environ.get(
+    "AGENT_CREDENTIAL_ENCRYPTION_KEY"
+)
+
+if not AGENT_CREDENTIAL_ENCRYPTION_KEY:
+    raise ImproperlyConfigured(
+        "AGENT_CREDENTIAL_ENCRYPTION_KEY is missing."
+    )
+
+try:
+    Fernet(
+        AGENT_CREDENTIAL_ENCRYPTION_KEY.encode()
+    )
+except (ValueError, TypeError):
+    raise ImproperlyConfigured(
+        "AGENT_CREDENTIAL_ENCRYPTION_KEY is invalid."
+    )

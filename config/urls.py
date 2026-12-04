@@ -44,4 +44,7 @@ urlpatterns = [
 
     path("api/v1/",include("agents.urls")),
 
+    path("api/v1/",include("credentials.urls")
+),
+
 ]
